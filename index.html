@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FITSY — Animated Clothing Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader__logo">
+    <span class="preloader__letter">F</span>
+    <span class="preloader__letter">I</span>
+    <span class="preloader__letter">T</span>
+    <span class="preloader__letter">S</span>
+    <span class="preloader__letter">Y</span>
+  </div>
+  <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top">FITSY<span class="nav__logo-dot">.</span></a>
+  <nav class="nav__links">
+    <a href="#jackets" class="nav__link" data-magnetic>Jackets</a>
+    <a href="#trousers" class="nav__link" data-magnetic>Trousers</a>
+    <a href="#collection" class="nav__link" data-magnetic>Collection</a>
+    <a href="#newsletter" class="nav__link" data-magnetic>Contact</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span class="cart-btn__badge" id="cartBadge">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__blob hero__blob--1"></div>
+    <div class="hero__blob hero__blob--2"></div>
+    <div class="hero__blob hero__blob--3"></div>
+    <div class="hero__grid"></div>
+
+    <p class="hero__eyebrow reveal">Autumn / Winter 2026 Drop</p>
+    <h1 class="hero__title">
+      <span class="hero__line"><span>Dress</span></span>
+      <span class="hero__line"><span class="outline">Loud.</span></span>
+      <span class="hero__line"><span>Move <em>Free.</em></span></span>
+    </h1>
+    <p class="hero__sub reveal">Hover a jacket — it follows your mouse. Built for people who never stand still.</p>
+    <div class="hero__cta reveal">
+      <a href="#jackets" class="btn btn--primary" data-magnetic>Shop Jackets</a>
+      <a href="#trousers" class="btn btn--ghost" data-magnetic>Shop Trousers</a>
+    </div>
+
+    <div class="hero__scroller">
+      <div class="hero__scroller-track">
+        <span>FREE SHIPPING OVER €80</span><span>·</span><span>30-DAY RETURNS</span><span>·</span><span>NEW DROP EVERY FRIDAY</span><span>·</span><span>FREE SHIPPING OVER €80</span><span>·</span><span>30-DAY RETURNS</span><span>·</span><span>NEW DROP EVERY FRIDAY</span><span>·</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="jackets">
+    <div class="section__head">
+      <h2 class="section__title reveal" data-split>Jackets</h2>
+      <p class="section__hint reveal">Mouse-tracking cards — move your cursor over them</p>
+    </div>
+    <div class="grid" id="jacketsGrid"></div>
+  </section>
+
+  <section class="section" id="trousers">
+    <div class="section__head">
+      <h2 class="section__title reveal" data-split>Trousers</h2>
+      <p class="section__hint reveal">Cut to move, stitched to last</p>
+    </div>
+    <div class="grid" id="trousersGrid"></div>
+  </section>
+
+  <section class="collection" id="collection">
+    <div class="collection__inner reveal">
+      <h2 class="collection__title">THE<br /><span>MOUVEMENT</span><br />COLLECTION</h2>
+      <a href="#jackets" class="btn btn--primary" data-magnetic>Explore the drop</a>
+    </div>
+    <div class="collection__stripes" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <h2 class="newsletter__title reveal">Get 10% off your first order</h2>
+    <form class="newsletter__form reveal" id="newsletterForm">
+      <input type="email" placeholder="your@email.com" required aria-label="Email" />
+      <button type="submit" class="btn btn--primary" data-magnetic>Sign me up</button>
+    </form>
+    <p class="newsletter__ok reveal" id="newsletterOk">You're in. Check your inbox ⚡</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__big">FITSY.</div>
+  <div class="footer__meta">
+    <span>© 2026 Fitsy Studio</span>
+    <span>Designed in motion</span>
+  </div>
+</footer>
+
+<aside class="cart" id="cart" aria-label="Shopping cart">
+  <div class="cart__head">
+    <h3>Your bag <span id="cartCountLabel">(0)</span></h3>
+    <button class="cart__close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart__items" id="cartItems"></div>
+  <div class="cart__empty" id="cartEmpty">
+    <div class="cart__empty-icon">🧥</div>
+    <p>Nothing here yet.<br />Go grab something loud.</p>
+  </div>
+  <div class="cart__foot">
+    <div class="cart__total"><span>Total</span><strong id="cartTotal">€0</strong></div>
+    <button class="btn btn--primary btn--full" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
